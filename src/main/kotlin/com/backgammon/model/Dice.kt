@@ -1,14 +1,27 @@
 package com.backgammon.model
 
-import kotlin.random.Random
+data class Dice(
 
-class Dice {
+    var first: Int = 1,
 
-    var first: Int = 1
     var second: Int = 1
 
+) {
+
     fun roll() {
-        first = Random.nextInt(1, 7)
-        second = Random.nextInt(1, 7)
+
+        first = (1..6).random()
+
+        second = (1..6).random()
+    }
+
+    fun setValues(
+        first: Int,
+        second: Int
+    ) {
+
+        this.first = first
+
+        this.second = second
     }
 }
